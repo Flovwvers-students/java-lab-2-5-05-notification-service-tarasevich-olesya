@@ -1,18 +1,25 @@
+import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 
 public class User {
-    private String id;
-    private String name;
-    private String email;
-    private String phoneNumber;
-    private Set<String> enabledChannels;
+    private final String id;
+    private final String name;
+    private final String email;
+    private final String phoneNumber;
+    private final Set<String> enabledChannels;
 
     public User(String id, String name, String email, String phoneNumber, Set<String> enabledChannels) {
         this.id = id;
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
-        this.enabledChannels = enabledChannels;
+
+        if (enabledChannels == null) {
+            this.enabledChannels = Collections.emptySet();
+        } else {
+            this.enabledChannels = Collections.unmodifiableSet(new HashSet<>(enabledChannels));
+        }
     }
 
     public String getId() {
@@ -32,6 +39,10 @@ public class User {
     }
 
     public boolean isNotificationEnabled(String channelId) {
+        if (channelId == null) {
+            return false;
+        }
+
         return enabledChannels.contains(channelId);
     }
 }

@@ -3,19 +3,19 @@ import java.util.List;
 import java.util.Set;
 
 public class Main {
-    public static void main(String[] args) {
+    public static void main(String[] arguments) {
         String annaId = "1";
         String annaName = "Анна";
         String annaEmail = "anna@example.com";
         String annaPhone = null;
-        Set<String> annaChannels = Set.of("Email", "SMS");
+        Set<String> annaChannels = Set.of(EmailChannel.CHANNEL_ID, SmsChannel.CHANNEL_ID);
         User anna = new User(annaId, annaName, annaEmail, annaPhone, annaChannels);
 
         String borisId = "2";
         String borisName = "Борис";
         String borisEmail = "boris@example.com";
         String borisPhone = "+79990001122";
-        Set<String> borisChannels = Set.of("SMS", "Push");
+        Set<String> borisChannels = Set.of(SmsChannel.CHANNEL_ID, PushChannel.CHANNEL_ID);
         User boris = new User(borisId, borisName, borisEmail, borisPhone, borisChannels);
 
         List<User> users = Arrays.asList(anna, boris);
@@ -36,11 +36,13 @@ public class Main {
         String assignmentName = "Лабораторная № 5";
         String deadlineDate = "13 ноября";
         Notification deadlineNotification = new DeadlineReminderNotification(
-                reminderTitle, assignmentName, deadlineDate
-        );
+                reminderTitle,
+                assignmentName,
+                deadlineDate);
         List<NotificationChannel> secondRunChannels = Arrays.asList(
-                new EmailChannel(), new SmsChannel(), new PushChannel()
-        );
+                new EmailChannel(),
+                new SmsChannel(),
+                new PushChannel());
 
         service.broadcast(users, deadlineNotification, secondRunChannels);
     }

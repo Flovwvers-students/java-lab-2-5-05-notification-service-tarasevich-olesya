@@ -1,17 +1,25 @@
 public class EmailChannel implements NotificationChannel {
+    public static final String CHANNEL_ID = "Email";
+
     @Override
     public String id() {
-        return "Email";
+        return CHANNEL_ID;
     }
 
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
-        if (user.getEmail() == null || user.getEmail().isEmpty()) {
-            throw new NotificationDeliveryException(user.getName()
-                    + ", Email - ошибка доставки из-за отсутствующего адреса.");
+        if (user.getEmail() == null || user.getEmail().isBlank()) {
+            throw new NotificationDeliveryException(String.format(
+                    "%s, %s - ошибка доставки из-за отсутствующего адреса.",
+                    user.getName(),
+                    CHANNEL_ID));
         }
 
-        System.out.println(user.getName() + ", Email - доставлено на "
-                + user.getEmail() + ":\n" + message);
+        System.out.println(String.format(
+                "%s, %s - доставлено на %s:\n%s",
+                user.getName(),
+                CHANNEL_ID,
+                user.getEmail(),
+                message));
     }
 }
