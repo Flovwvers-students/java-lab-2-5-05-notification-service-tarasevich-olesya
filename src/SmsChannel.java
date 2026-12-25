@@ -1,6 +1,5 @@
 public class SmsChannel implements NotificationChannel {
     private static final String MISSING_PHONE_FORMAT = "%s, %s - ошибка доставки из-за отсутствующего номера.";
-    private static final String DELIVERY_FORMAT = "%s, %s - доставлено на %s:\n%s";
     public static final String CHANNEL_ID = "SMS";
 
     @Override
@@ -17,7 +16,12 @@ public class SmsChannel implements NotificationChannel {
             throw new NotificationDeliveryException(errorMessage);
         }
 
-        String formattedMessage = String.format(DELIVERY_FORMAT, user.getName(), CHANNEL_ID, phoneNumber, message);
+        String formattedMessage = String.format(
+                ChannelConstants.DELIVERY_FORMAT,
+                user.getName(),
+                CHANNEL_ID,
+                phoneNumber,
+                message);
         System.out.println(formattedMessage);
     }
 }
