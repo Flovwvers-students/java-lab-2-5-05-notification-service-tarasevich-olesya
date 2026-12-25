@@ -1,4 +1,6 @@
 public class EmailChannel implements NotificationChannel {
+    private static final String MISSING_EMAIL_FORMAT = "%s, %s - ошибка доставки из-за отсутствующего адреса.";
+    private static final String DELIVERY_FORMAT = "%s, %s - доставлено на %s:\n%s";
     public static final String CHANNEL_ID = "Email";
 
     @Override
@@ -8,18 +10,14 @@ public class EmailChannel implements NotificationChannel {
 
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
-        if (user.getEmail() == null || user.getEmail().isBlank()) {
-            throw new NotificationDeliveryException(String.format(
-                    "%s, %s - ошибка доставки из-за отсутствующего адреса.",
-                    user.getName(),
-                    CHANNEL_ID));
+        String email = user.getEmail();
+
+        if (email == null || email.isBlank()) {
+            String errorMessage = String.format(MISSING_EMAIL_FORMAT, user.getName(), CHANNEL_ID);
+            throw new NotificationDeliveryException(errorMessage);
         }
 
-        System.out.println(String.format(
-                "%s, %s - доставлено на %s:\n%s",
-                user.getName(),
-                CHANNEL_ID,
-                user.getEmail(),
-                message));
+        String formattedMessage = String.format(DELIVERY_FORMAT, user.getName(), CHANNEL_ID, email, message);
+        System.out.println(formattedMessage);
     }
 }
