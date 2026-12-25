@@ -1,17 +1,27 @@
 public class SmsChannel implements NotificationChannel {
+    private static final String MISSING_PHONE_FORMAT = "%s, %s - ошибка доставки из-за отсутствующего номера.";
+    public static final String CHANNEL_ID = "SMS";
+
     @Override
     public String id() {
-        return "SMS";
+        return CHANNEL_ID;
     }
 
     @Override
     public void send(User user, String message) throws NotificationDeliveryException {
-        if (user.getPhoneNumber() == null || user.getPhoneNumber().isEmpty()) {
-            throw new NotificationDeliveryException(user.getName()
-                    + ", SMS - ошибка доставки из-за отсутствующего номера.");
+        String phoneNumber = user.getPhoneNumber();
+
+        if (phoneNumber == null || phoneNumber.isBlank()) {
+            String errorMessage = String.format(MISSING_PHONE_FORMAT, user.getName(), CHANNEL_ID);
+            throw new NotificationDeliveryException(errorMessage);
         }
 
-        System.out.println(user.getName() + ", SMS - доставлено на "
-                + user.getPhoneNumber() + ":\n" + message);
+        String formattedMessage = String.format(
+                ChannelConstants.DELIVERY_FORMAT,
+                user.getName(),
+                CHANNEL_ID,
+                phoneNumber,
+                message);
+        System.out.println(formattedMessage);
     }
 }
